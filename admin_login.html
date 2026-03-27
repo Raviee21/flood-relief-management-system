@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Flood Relief System</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body class="authentication-screen">
+    <a href="index.html" class="back-link"><- Back to Home</a>
+
+    <main class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Admin Login</h1>
+                <p>Sign in with your administrator credentials</p>
+            </div>
+
+            <form id="adminLoginForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address <span class="required-star">*</span></label>
+                    <div class="input-icon-wrap">
+                        <input type="email" id="loginEmail" name="email" placeholder="Enter your email address" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password <span class="required-star">*</span></label>
+                    <div class="input-icon-wrap">
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+                </div>
+
+                <button type="submit" id="adminLoginBtn" class="btn-primary full-width" onclick="processAdminLogin()">Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>New admin? <a href="admin_register.html">Complete your registration</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/popup.js"></script>
+    <script src="js/admin_login.js"></script>
+</body>
+</html>

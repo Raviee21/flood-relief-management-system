@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | Flood Relief System</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body class="authentication-screen">
+    <a href="index.html" class="back-link">
+        <- Back to Home
+    </a>
+
+    <main class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Admin Setup</h1>
+                <p>Complete your administrator account setup</p>
+            </div>
+
+            <div class="info-notice" style="background:#eff6ff; border:1px solid #dbeafe; border-radius:12px; padding:16px; margin-bottom:32px; text-align:center;">
+                <p style="color:#1e40af; font-size:14px; margin:0;">You must be invited by an existing admin. Enter the email address that was added to the system.</p>
+            </div>
+
+            <form id="adminRegisterForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <div class="input-icon-wrap">
+                        <input type="text" id="regName" name="name" placeholder="Enter your name here" autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address <span class="required-star">*</span></label>
+                    <div class="input-icon-wrap">
+                        <input type="email" id="regEmail" name="email" placeholder="Enter your email address" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Create Password <span class="required-star">*</span></label>
+                    <div class="input-icon-wrap">
+                        <input type="password" id="regPassword" name="password" placeholder="Create a strong password" required autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPasswordConfirm">Confirm Password <span class="required-star">*</span></label>
+                    <div class="input-icon-wrap">
+                        <input type="password" id="regPasswordConfirm" name="password_confirm" placeholder="Confirm your password" required autocomplete="new-password">
+                    </div>
+                </div>
+
+                <button type="submit" id="adminRegisterBtn" class="btn-primary full-width" onclick="processAdminRegister()">Complete Registration</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already set up? <a href="admin_login.html">Admin Login</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/popup.js"></script>
+    <script src="js/admin_register.js"></script>
+</body>
+</html>

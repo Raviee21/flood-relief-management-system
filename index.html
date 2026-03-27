@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Relief System | Emergency Assistance</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left" style="display: flex; align-items: center; gap: 20px;">
+            <div class="logo">
+                Flood Relief System
+            </div>
+            <a href="admin_login.html" class="btn-admin">Admin Login</a>
+        </div>
+        <nav class="nav">
+            <a href="login.html">Sign In</a>
+            <a href="signup.html" class="btn-primary" style="padding: 8px 20px; color: white;">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h1>Bridging the Gap in <span class="vibrant-accent">Flood Response.</span></h1>
+                <p>A streamlined platform connecting affected families with essential relief services: Food, Water, Medicine, and Shelter.</p>
+                <div class="hero-buttons">
+                    <a href="signup.html" class="btn-primary">Submit a New Relief Request</a>
+                    <a href="login.html" class="more-details-link">Manage existing requests →</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img id="heroImg" src="./src/hero-image.jpg" alt="Flood Assistance">
+            </div>
+        </div>
+
+        <section class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-val">24/7</span>
+                <span class="stat-label">Active Monitoring</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-val stat-success" style="color: #3c00ff7e;">
+                    <span id="reliefCount">0</span>+
+                </span>
+                <span class="stat-label">SUCCESSFUL RELIEFS</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-val">All Districts</span>
+                <span class="stat-label">Island-wide Coverage</span>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Flood Relief Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/popup.js"></script>
+    <script src="js/logout.js"></script>
+    <script>
+       
+        fetch('php/session_check.php')
+            .then(function (fetchResponse) { 
+                return fetchResponse.json(); 
+            })
+            .then(function (sessionData) {
+                if (sessionData.loggedIn) {
+                    var navigationContainer = document.querySelector('.nav');
+                    if (navigationContainer) {
+                        var dashboardUrl = (sessionData.role === 'admin') ? 'admin_dashboard.html' : 'person_index.html';
+                        navigationContainer.innerHTML = 
+                            '<a href="index.html" class="active">Home</a>' +
+                            '<a href="' + dashboardUrl + '">Dashboard</a>' +
+                            '<button onclick="processUserLogout()" class="btn-logout">Sign Out</button>';
+                    }
+                }
+            });
+
+        fetch('php/public_stats.php')
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    document.getElementById('reliefCount').innerText = data.completedCount;
+                }
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* HEADER & SUMMARY */
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+.dash-header h1 {
+  font-size: 32px;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.dash-header p {
+  color: #64748b;
+  font-size: 15px;
+}
+.plus-icon {
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+/* STATISTICS OVERRIDES */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+}
+.stat-val {
+  font-size: 28px;
+}
+.stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* CONTENT & TABLES */
+.content-list {
+  padding: 0;
+  overflow: hidden;
+}
+.table-responsive {
+  border: none;
+  border-radius: 0;
+}
+th {
+  background: #fcfdfe;
+  border-top: none;
+}
+.loading-text {
+  text-align: center;
+  padding: 60px !important;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

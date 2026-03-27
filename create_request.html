@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Relief Request | Flood Relief System</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/request.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">Flood Relief System</div>
+      <div class="user-meta">
+        <span class="user-greeting"
+          >Welcome, <strong id="userNameDisplay">...</strong></span
+        >
+        <button class="btn-logout" onclick="processUserLogout()">Sign Out</button>
+      </div>
+    </header>
+
+    <main>
+      <a href="person_index.html" class="back-link">
+        ← Back to Dashboard
+      </a>
+      <div class="form-wrap">
+        <section class="card form-card">
+          <div class="form-header">
+            <h1>Submit Relief Request</h1>
+            <p>Please provide accurate details to ensure timely assistance</p>
+          </div>
+
+          <form id="createRequestForm" onsubmit="return false;">
+            <div class="form-section">
+              <h3><span class="step-num">1</span> Relief Type</h3>
+              <div class="form-group">
+                <label for="reliefType">Type of Relief Required *</label>
+                <select id="reliefType" name="reliefType" required>
+                  <option value="">Select Type</option>
+                  <option value="Food">Food Assistance</option>
+                  <option value="Water">Clean Water</option>
+                  <option value="Medicine">Medical Supplies</option>
+                  <option value="Shelter">Emergency Shelter</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><span class="step-num">2</span> Location Details</h3>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="district">District *</label>
+                  <input
+                    type="text"
+                    id="district"
+                    name="district"
+                    placeholder="Enter Your District Here"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="divisionalSecretariat"
+                    >Divisional Secretariat *</label
+                  >
+                  <input
+                    type="text"
+                    id="divisionalSecretariat"
+                    name="divisionalSecretariat"
+                    placeholder="Enter Your DS Division Here"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="gnDivision">GN Division *</label>
+                <input
+                  type="text"
+                  id="gnDivision"
+                  name="gnDivision"
+                  placeholder="Enter Your GN Division Here"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><span class="step-num">3</span> Household & Severity</h3>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="contactPersonName">Contact Person Name *</label>
+                  <input
+                    type="text"
+                    id="contactPersonName"
+                    name="contactPersonName"
+                    placeholder="Enter Your Full Name Here"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="contactNumber">Contact Number *</label>
+                  <input
+                    type="tel"
+                    id="contactNumber"
+                    name="contactNumber"
+                    placeholder="Enter Your Contact Number Here"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="address">Full Address *</label>
+                <textarea
+                  id="address"
+                  name="address"
+                  rows="3"
+                  placeholder="Enter Your Complete Address Here"
+                  required
+                ></textarea>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="familyMemberCount">Family Size *</label>
+                  <input
+                    type="number"
+                    id="familyMemberCount"
+                    name="familyMemberCount"
+                    min="1"
+                    value="1"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="floodSeverityLevel">Flood Severity Level *</label>
+                  <select
+                    id="floodSeverityLevel"
+                    name="floodSeverityLevel"
+                    required
+                  >
+                    <option value="">Select Severity</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3><span class="step-num">4</span> Additional Info</h3>
+              <div class="form-group">
+                <label for="description"
+                  >Special Requirements / Description</label
+                >
+                <textarea
+                  id="description"
+                  name="description"
+                  rows="3"
+                  placeholder="Enter Any Specific Needs Here (infants, elderly, allergies, etc.)..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button
+                type="button"
+                id="submitBtn"
+                class="btn-primary"
+                onclick="submitNewReliefRequest()"
+              >
+                Submit Relief Request
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Flood Relief Management System</p>
+    </footer>
+
+    <script src="js/popup.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/relief_request.js"></script>
+  </body>
+</html>

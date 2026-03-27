@@ -1,0 +1,35 @@
+/* USER CARD LAYOUT */
+.users-card {
+  padding: 0;
+  overflow: hidden;
+}
+.users-card .content-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.users-card .content-header h2 {
+  font-size: 20px;
+  margin: 0 0 4px 0;
+  color: #0f172a;
+}
+.users-card .content-header p {
+  font-size: 14px;
+  margin: 0;
+  color: #64748b;
+}
+.loading-text {
+  text-align: center;
+  padding: 80px !important;
+  color: #64748b;
+}
+
+/* ACTION BUTTONS OVERRIDES */
+@media (max-width: 768px) {
+  .users-card .content-header {
+    padding: 24px 16px;
+  }
+  .btn-inspect, .btn-remove {
+    width: 100%;
+    margin: 4px 0;
+  }
+}

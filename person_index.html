@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Flood Relief System</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+             Flood Relief System
+        </div>
+        <div class="user-meta">
+            <span class="user-greeting">Welcome, <strong id="userNameDisplay">...</strong></span>
+            <button class="btn-logout" onclick="processUserLogout()">Sign Out</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="dash-header">
+            <div>
+                <h1>My Relief Requests</h1>
+                <p>Track and manage your submitted assistance needs in real-time</p>
+            </div>
+            <button class="btn-primary" onclick="window.location.href = 'create_request.html'">
+                <span class="plus-icon">+</span> New Request
+            </button>
+        </div>
+
+        <section class="card stats-bar">
+            <div class="stat-card">
+                <span id="activeRequestsCount" class="stat-val">0</span>
+                <span class="stat-label">Active Requests</span>
+            </div>
+            <div class="stat-card">
+                <span id="pendingRequestsCount" class="stat-val">0</span>
+                <span class="stat-label">Pending Review</span>
+            </div>
+        </section>
+
+        <section class="card content-list">
+            <div class="table-responsive">
+                <table id="requestsTable">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>District</th>
+                            <th>Contact Person</th>
+                            <th>Family</th>
+                            <th class="text-center">Severity</th>
+                            <th class="text-center">Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assistance-requests-list">
+                        <tr>
+                            <td colspan="8" class="status-loading">
+                                <div class="spinner"></div>
+                                Loading requests...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <dialog id="editModal">
+        <div class="modal-wrap">
+            <form method="dialog" onsubmit="return false;">
+                <div class="modal-header">
+                    <h2>Edit Relief Request</h2>
+                    <button type="button" class="btn-close" onclick="document.getElementById('editModal').close()">✕</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Type of Relief *</label>
+                        <select id="edit_reliefType" required>
+                            <option value="Food">Food Assistance</option>
+                            <option value="Water">Clean Water</option>
+                            <option value="Medicine">Medical Supplies</option>
+                            <option value="Shelter">Emergency Shelter</option>
+                        </select>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>District *</label>
+                            <input type="text" id="edit_district" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Divisional Secretariat *</label>
+                            <input type="text" id="edit_divisionalSecretariat" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>GN Division *</label>
+                        <input type="text" id="edit_gnDivision" required>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Contact Name *</label>
+                            <input type="text" id="edit_contactPersonName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" id="edit_contactNumber" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <textarea id="edit_address" rows="2" required></textarea>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Family Members *</label>
+                            <input type="number" id="edit_familyMemberCount" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Flood Severity *</label>
+                            <select id="edit_floodSeverityLevel" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Requirements</label>
+                        <textarea id="edit_description" rows="2" placeholder="Enter Any Specific Needs Here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-logout" onclick="document.getElementById('editModal').close()">Cancel</button>
+                    <button type="button" id="saveEditBtn" class="btn-primary" onclick="submitRequestUpdates()">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <footer>
+        <p>&copy; 2026 Flood Relief Management System</p>
+    </footer>
+
+    <script src="js/popup.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/relief_request.js"></script>
+</body>
+</html>

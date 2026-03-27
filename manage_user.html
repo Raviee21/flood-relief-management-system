@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Users - Admin</title>
+
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/users.css" />
+    <style>
+      .add-admin-btn {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+      .add-admin-btn:hover {
+        background: #1d4ed8;
+      }
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        backdrop-filter: blur(4px);
+      }
+      .modal-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 36px;
+        max-width: 440px;
+        width: 90%;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      }
+      .modal-card h3 {
+        margin: 0 0 6px 0;
+        font-size: 20px;
+        color: #1e293b;
+      }
+      .modal-card .modal-desc {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      .modal-card .form-group {
+        margin-bottom: 16px;
+      }
+      .modal-card label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #334155;
+        margin-bottom: 6px;
+      }
+      .modal-card input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+      .modal-card input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+      }
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .modal-actions button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+      }
+      .btn-cancel {
+        background: #f1f5f9;
+        color: #475569;
+      }
+      .btn-cancel:hover {
+        background: #e2e8f0;
+      }
+      .btn-confirm {
+        background: #2563eb;
+        color: #fff;
+        transition: background-color 0.2s ease;
+      }
+      .btn-confirm:hover {
+        background: #1d4ed8;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">Admin Portal</div>
+      <div class="nav">
+        <a href="admin_dashboard.html">Dashboard</a>
+        <a href="manage_user.html" class="active">Manage Users</a>
+        <button onclick="processUserLogout()" class="btn-logout">Sign Out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card users-card">
+        <div class="content-header" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h2>Registered Users</h2>
+            <p>View detailed reports and manage system users</p>
+          </div>
+          <button class="add-admin-btn" onclick="openAddAdminModal()">+ Add New Admin</button>
+        </div>
+
+        <div class="table-responsive">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="registered-users-list">
+              <tr>
+                <td
+                  colspan="4"
+                  class="status-loading"
+                >
+                  <div class="spinner"></div>
+                  Loading users...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Flood Relief Management System | Administrator Panel</p>
+    </footer>
+
+    <!-- Add Admin Modal -->
+    <div id="addAdminModal" class="modal-overlay" style="display: none;">
+      <div class="modal-card">
+        <h3>Add New Administrator</h3>
+        <p class="modal-desc">Enter the email address of the person you want to assign as an admin. They will complete their account setup on first login.</p>
+        <form onsubmit="return false;">
+          <div class="form-group">
+            <label for="newAdminEmail">Email Address</label>
+            <input type="email" id="newAdminEmail" placeholder="e.g. newadmin@example.com" required>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" onclick="closeAddAdminModal()">Cancel</button>
+            <button type="submit" class="btn-confirm" onclick="submitAddAdmin()">Add Admin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/popup.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/admin_manage.js"></script>
+  </body>
+</html>
